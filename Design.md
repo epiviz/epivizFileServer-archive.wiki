@@ -1,9 +1,3 @@
-# epivizFileServer
-
-An Rserve-based server of data from files for the [epiviz](http://epiviz.org) visualization tool.
-
-## Design
-
 The goal of this piece of software is to be able to serve data in disk files to the epiviz web app
 through a socket connection.
 
@@ -60,28 +54,25 @@ epivizr objects that serve data from each file in the file description yaml
 file.
 
 The JS app will open a Websocket connection and send requests using the existing
-epiviz DataProvider API. 
+epiviz DataProvider API.
 
 _Unclear_: For security we want something between the rserve instance and the
-JS client. 
+JS client.
 
-Options: 
+Options:
   - Rserve proxy (not well documented)
-  - Rserve object capabilities (this may be fine, need further study) 
+  - Rserve object capabilities (this may be fine, need further study)
   - middleware (e.g. node, python running WebSocket), easiest to get started with. python version can build on [epivizpy](http://https://github.com/epiviz/epivizpy) and existing
   Rserve client). This also mimics the setup we have for our WebDataProvider using mysql,
   and, if necessary, it might be easier to transition away from Rserve for the actual data
   handling.
-  
+
 ## TODO
 
 1. Code `epivizServer_init.R`, parses yaml file, sets up `EpivizDeviceManager` instance that
    will serve data based on DataProviderAPI requests.
-   
+
 2. Code `epivizServer_middleware.py`, based on `epivizpy`, exposes WebSocket connection,
    opens connection to Rserve instance, verifies and sanitizes incoming requests, passes them     off to Rserve, funnels resulting JSON through WebSocket connection.
-   
+
 3. Create new epiviz file adapters for new file formats
-
-  
-
