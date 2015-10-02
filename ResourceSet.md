@@ -57,7 +57,7 @@ liver expression:
     colData: "file:///path/to/a/file.csv"
     assay: "file:///path/to/a/file.csv"
 hg19:
-  filetype: gtf
+  filetype: gff3
   datatype: genome_annotation
   url: "file:///path/to/a/file.gtf"
 mm13:
@@ -83,15 +83,15 @@ All recognized file types will be used with defaults as described above.
 E.g.
 
 ```bash
-Rscript -e "epivizFileServer::start()" --args http://metadatadb.host.com/epiviz_metadata.php'
+Rscript -e "epivizFileServer::start()" --args http://metadatadb.host.com/metadata.yml
 ```
 
-_An API needs to be defined for this_
-
+Based on a REST API that generates yaml in the
+format described above
 
 ##Definition
 
-- filetype: [bed | wig | bam | vcf | gtf | rda | tbx]
+- filetype: [bed | wig | bam | vcf | gff3 | gtf | rda | tbx]
 - datatype: [block | bp | feature | alignment | variants | genome_annotation ]
 - url: [ah:// | file:// ]
 
@@ -99,7 +99,7 @@ _An API needs to be defined for this_
 
 - bed file
   - blocks: from record start  end [default]
-  - bp: measurements from column names (multiple per file)
+  - bp: measurements from column names (multiple per file), default all columns are available
 - wig file
   - bp: from `score` column (single ms. per file)
 - bam file
@@ -107,7 +107,7 @@ _An API needs to be defined for this_
   - alignment: single ms. per file
 - vcf file
   - variants: measurements from column names (multiple per file) _this is tentative_
-- gtf file
+- gtf/gff3 file
   - genome_annotation: single ms per file
 - rda file
   - determined by object type
