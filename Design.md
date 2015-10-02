@@ -38,6 +38,10 @@ Each entry in the yaml file will be a `measurement` in `epiviz` parlance that ca
 | wig       | rtracklayer | EpivizWigData       |  cached                   |
 | bam       | Rsamtools   | EpivizAlignmentData | uncached coverage         |
 | vcf       | VariantTools| N/A                 | none                      |
+| gff/gtf   | rtracklayer | EpivizGeneData      |
+| uncached                |
+| tabix     | rtracklayer | depends on content  |
+| depends on content      |
 
 On the UI side, the connection to the epivizFileServer is specified in a settings file
 
