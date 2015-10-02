@@ -21,7 +21,7 @@ how resource set was created.
 E.g.
 
 ```bash
-R CMD Rserve --RS-source 'epivizFileServer_init.R' --args resource_set.yml
+Rscript -e 'epivizFileServer::start()' --args resources.yml
 ```
 
 ```yaml
@@ -70,7 +70,7 @@ mm13:
 E.g.
 
 ```bash
-R CMD Rserver --RS-source 'epivizFileServer_init.R' --args /path/to/directory
+Rscript -e "epivizFileServer::start()" --args /path/to/directory
 ```
 
 [Default] current directory, so if backend started with no
@@ -83,7 +83,7 @@ All recognized file types will be used with defaults as described above.
 E.g.
 
 ```bash
-R CMD Rserver --RS-source 'epivizFileServer_init.R' --args http://metadatadb.host.com/epiviz_metadata.php'
+Rscript -e "epivizFileServer::start()" --args http://metadatadb.host.com/epiviz_metadata.php'
 ```
 
 _An API needs to be defined for this_

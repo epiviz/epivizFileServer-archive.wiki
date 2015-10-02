@@ -9,10 +9,10 @@ It will use the `epivizr` package to handle the epiviz data exchange protocol.
 To start an epivizFileServer instance use
 
 ```{bash}
-R CMD Rserve <options> --RS-source 'epivizServer_init.R' --args measurements.yaml
+Rscript -e 'epivizFileServer::start()' --args resources.yml
 ```
 
-File `measurements.yaml` indicates location and description of data files to be served. For example
+File `resources.yml` indicates location and description of data files to be served. For example
 
 ```{yaml}
 colon_methblocks:
