@@ -21,7 +21,7 @@ how resource set was created.
 E.g.
 
 ```bash
-Rscript -e 'epivizFileServer::start()' --args resources.yml
+Rscript -e 'epivizFileServer::startBackend()' --args resources.yml
 ```
 
 ```yaml
@@ -30,14 +30,6 @@ colon blocks:
   datatype: blocks
   url: "file:///path/to/a/file.bed"
 colon coverage:
-  measurements:
-    - normal 1
-    - normal 2
-    - normal 3
-    - normal 4
-    - tumor 1
-    - tumor 2
-    - tumor 3
   url: "file:///path/to/a/file.wig"
 dnase hypersensitivity:
   url: "ah://some/annotationhub/path"
