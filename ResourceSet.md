@@ -45,7 +45,7 @@ liver expression:
     - normal A
     - tumor B
   url:
-    rowRanges: "file:///path/to/a/file.bam"
+    rowRanges: "file:///path/to/a/file.bed"
     colData: "file:///path/to/a/file.csv"
     assay: "file:///path/to/a/file.csv"
 hg19:
